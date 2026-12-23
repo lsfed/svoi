@@ -1,0 +1,9 @@
+{
+  "name": "svoi-feedback",
+  "main": "worker.mjs",
+  "compatibility_date": "2025-10-01",
+  "workers_dev": true,
+  "observability": {"enabled":false},
+  "durable_objects":{"bindings":[{"name":"INBOX","class_name":"Inbox"}]},
+  "migrations":[{"tag":"v1","new_sqlite_classes":["Inbox"]}]
+}

@@ -47,7 +47,21 @@ $('#invite').onclick=async()=>{
  }
 }
 const dialog=$('dialog'),topic=$('select'),message=$('textarea'),statusText=$('output')
+// Public username only. Enable after a verified round trip with both hosts.
+const telegramBot = ''
+function telegramURL(name,parent,index){
+ if(!/^[a-z][a-z0-9_]{1,28}bot$/i.test(name) || !Number.isInteger(index) || index<0 || index>5) return ''
+ return 'https://t.me/'+name+'?start='+(parent?'parent':'teen')+'_'+index
+}
 function fill(){
+ const url=telegramURL(telegramBot,parentMode,topic.selectedIndex)
+ if(url){
+  $('#telegram').href=url
+  $('#telegram-box').hidden=false
+  $('dialog > p').textContent='Выберите тему. Можно воспользоваться примером или написать свой вопрос в Telegram.'
+  $('#copy').className='plain'
+  $('#share').hidden=true
+ }
  const questions=[parentMode?'Можно ли познакомиться с ведущими вместе с подростком до принятия решения?':'Можно ли сначала познакомиться с ведущими и потом решить, хочу ли я участвовать?','Кто ведёт группу? Расскажите, пожалуйста, о подготовке ведущих в групповой терапии и опыте работы с подростками.','Для какого возраста группа? Где проходят встречи, сколько они стоят и как оплачиваются пропуски?','Что остаётся между участниками группы, а что и в каких случаях вы рассказываете родителям?','Как проходит предварительное собеседование с родителями и как на него записаться?']
  message.value=questions[topic.selectedIndex]?'Здравствуйте! Меня интересует группа «Свои». '+questions[topic.selectedIndex]:''
  statusText.textContent=''
