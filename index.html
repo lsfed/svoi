@@ -21,9 +21,11 @@
 <svg class="group-art" viewBox="0 0 1402 1122" role="img" aria-label="Трое подростков сидят в кругу и разговаривают">
   <image id="group-picture" href="group.webp" width="1402" height="1122"/>
   <g class="reactions" aria-hidden="true">
-    <path fill="white" d="M246 18h204v205h-204Z M493 124h66v42h-66Z M534 69h52v61h-52Z M589 49h32v68h-32Z M925 110h33v37h-33Z M963 110h34v37h-34Z M1004 110h34v37h-34Z M1100 76H1358V289H1298L1100 213Z"/>
+    <path id="star-outline" fill="white" d="M246 111L316 91L318 18H345L375 77L448 51V78L411 122L448 175V195L370 171L323 221H301L312 156L246 137Z"/>
+    <clipPath id="star-mask"><use href="#star-outline"/></clipPath>
+    <path fill="white" d="M493 124h66v42h-66Z M534 69h52v61h-52Z M589 49h32v68h-32Z M925 110h33v37h-33Z M963 110h34v37h-34Z M1004 110h34v37h-34Z M1100 76H1358V289H1298L1100 213Z"/>
     <g class="spark" style="transform-origin:348px 120.5px;--delay:0.1s">
-      <svg x="246" y="18" width="204" height="205" viewBox="246 18 204 205" overflow="hidden"><use href="#group-picture"/></svg>
+      <use href="#group-picture" clip-path="url(#star-mask)"/>
     </g>
     <g class="ray" style="transform-origin:526px 145px;--delay:1.1s">
       <svg x="493" y="124" width="66" height="42" viewBox="493 124 66 42" overflow="hidden"><use href="#group-picture"/></svg>
